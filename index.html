@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Civil Construction Estimator</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    padding:20px;
+}
+h2{
+    text-align:center;
+}
+input{
+    width:100%;
+    padding:10px;
+    margin:5px 0 15px 0;
+    box-sizing:border-box;
+}
+button{
+    width:100%;
+    padding:12px;
+    font-size:16px;
+}
+.result{
+    margin-top:20px;
+    padding:15px;
+    border:1px solid #ccc;
+}
+</style>
+
+</head>
+<body>
+
+<h2>Construction Material & Cost Estimator</h2>
+
+<label>Wall Length (ft)</label>
+<input type="number" id="length">
+
+<label>Wall Height (ft)</label>
+<input type="number" id="height">
+
+<label>Cost per Brick (₹)</label>
+<input type="number" id="brickCost" value="10">
+
+<label>Cost per Cement Bag (₹)</label>
+<input type="number" id="cementCost" value="450">
+
+<label>Sand Cost per CFT (₹)</label>
+<input type="number" id="sandCost" value="60">
+
+<button onclick="estimate()">Calculate</button>
+
+<div class="result" id="result"></div>
+
+<script>
+
+function estimate(){
+
+let length = parseFloat(document.getElementById("length").value);
+let height = parseFloat(document.getElementById("height").value);
+
+let brickCost = parseFloat(document.getElementById("brickCost").value);
+let cementCost = parseFloat(document.getElementById("cementCost").value);
+let sandCost = parseFloat(document.getElementById("sandCost").value);
+
+if(!length || !height){
+    document.getElementById("result").innerHTML =
+    "Please enter wall dimensions.";
+    return;
+}
+
+let area = length * height;
+
+/* Approximate estimates */
+let bricks = Math.round(area * 4.5);
+let cementBags = Math.ceil(area * 0.04);
+let sandCft = Math.round(area * 0.8);
+
+/* Cost calculations */
+let brickTotal = bricks * brickCost;
+let cementTotal = cementBags * cementCost;
+let sandTotal = sandCft * sandCost;
+
+let grandTotal = brickTotal + cementTotal + sandTotal;
+
+document.getElementById("result").innerHTML =
+
+"<h3>Estimation Report</h3>" +
+
+"<b>Wall Area:</b> " + area + " sq.ft<br><br>" +
+
+"<b>Bricks Required:</b> " + bricks + "<br>" +
+"<b>Cement Bags:</b> " + cementBags + "<br>" +
+"<b>Sand Required:</b> " + sandCft + " CFT<br><br>" +
+
+"<b>Brick Cost:</b> ₹" + brickTotal + "<br>" +
+"<b>Cement Cost:</b> ₹" + cementTotal + "<br>" +
+"<b>Sand Cost:</b> ₹" + sandTotal + "<br><br>" +
+
+"<h3>Total Estimated Cost: ₹" + grandTotal + "</h3>";
+
+}
+
+</script>
+
+</body>
+</html>
